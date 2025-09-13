@@ -1,16 +1,3 @@
-/**
- * routes/orders.js
- * CRUD endpoints for orders collection — useful for testing change streams.
- *
- * Schema (Mongo document):
- * {
- *   customer_name: string,
- *   product_name: string,
- *   status: 'pending'|'shipped'|'delivered',
- *   updated_at: ISODate
- * }
- */
-
 const express = require('express');
 const { ObjectId } = require('mongodb');
 
@@ -18,7 +5,6 @@ const router = express.Router();
 
 const VALID_STATUSES = new Set(['pending', 'shipped', 'delivered']);
 
-// helper to validate body
 function validateOrderPayload(payload) {
   if (!payload) return { ok: false, message: 'Missing body' };
   const { customer_name, product_name, status } = payload;
@@ -34,10 +20,6 @@ function validateOrderPayload(payload) {
   return { ok: true };
 }
 
-/**
- * GET /api/orders
- * Optional query: ?limit=50
- */
 router.get('/', async (req, res) => {
   try {
     const db = req.app.locals.db;
@@ -54,9 +36,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-/**
- * GET /api/orders/:id
- */
 router.get('/:id', async (req, res) => {
   try {
     const db = req.app.locals.db;
@@ -72,10 +51,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-/**
- * POST /api/orders
- * body: { customer_name, product_name, status }
- */
 router.post('/', async (req, res) => {
   try {
     const db = req.app.locals.db;
@@ -98,11 +73,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-/**
- * PUT /api/orders/:id
- * body: partial or full update: { customer_name?, product_name?, status? }
- * We set updated_at to now.
- */
 router.put('/:id', async (req, res) => {
   try {
     const db = req.app.locals.db;
@@ -115,7 +85,6 @@ router.put('/:id', async (req, res) => {
       return res.status(400).json({ error: 'body required to update' });
     }
 
-    // if status present validate
     if (payload.status && !VALID_STATUSES.has(payload.status)) {
       return res.status(400).json({ error: `invalid status. allowed: ${Array.from(VALID_STATUSES).join(', ')}` });
     }
@@ -139,9 +108,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-/**
- * DELETE /api/orders/:id
- */
 router.delete('/:id', async (req, res) => {
   try {
     const db = req.app.locals.db;

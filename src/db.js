@@ -1,7 +1,3 @@
-/**
- * db.js
- * MongoDB connection helper
- */
 
 const { MongoClient } = require('mongodb');
 const dotenv = require('dotenv');
@@ -14,8 +10,7 @@ if (!uri) {
 }
 
 const client = new MongoClient(uri, {
-  // recommended options are fine; driver v5 handles most defaults
-  // useUnifiedTopology is default now
+  
 });
 
 async function connect() {
